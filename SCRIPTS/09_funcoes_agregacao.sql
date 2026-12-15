@@ -1,3 +1,4 @@
+--MIN, AVG, SUM, COUNT
 -- Menor duração registrada entre os filmes
 SELECT MIN(length)
 FROM film;
