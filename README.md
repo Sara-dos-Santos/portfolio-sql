@@ -1,83 +1,86 @@
-# portfolio-sql
 # 📊 Portfólio SQL | Análise de Dados com MySQL
 
-Repositório criado para demonstrar habilidades práticas em **SQL (MySQL)** aplicadas à extração, manipulação, agregação e automação de dados, com foco na atuação como **Analista de Dados**.
+Repositório criado para demonstrar habilidades práticas em **SQL (MySQL)** aplicadas à consulta, tratamento, agregação e automação de dados, com foco na atuação como **Analista de Dados**.
 
 ---
 
 ## 🗄️ Bases de Dados Utilizadas
 
-* **Sakila (MySQL Sample Database):** Banco relacional que simula a operação de uma locadora de filmes (tabelas de catálogo, atores, categorias, clientes, cidades, aluguéis e pagamentos).
-* **SBD (Base de Estudos):** Tabela `users` criada para exercícios práticos de manipulação de registros (`INSERT`, `UPDATE`, `DELETE`).
+* **Sakila (MySQL Sample Database):** Banco relacional que simula a operação de uma locadora de filmes (catálogo, atores, categorias, clientes, cidades, aluguéis e pagamentos).
+* **SBD (Base de Estudos):** Tabela `users` utilizada para exercícios práticos de manipulação e integridade de registros (`INSERT`, `UPDATE`, `DELETE`).
 
 ---
 
 ## 📁 Estrutura do Repositório
 
 ```text
-portfolio-sql-mysql/
+portfolio-sql/
 ├── README.md
-├── scripts/
-│   ├── 01_filtros_e_operadores.sql
-│   ├── 02_like_e_regexp.sql
-│   ├── 03_agregacoes_group_by.sql
-│   ├── 04_joins.sql
-│   ├── 05_insert_update_delete.sql
-│   ├── 06_subqueries.sql
-│   └── 07_views_procedures_triggers.sql
-└── prints/
-    └── (evidências de execução no MySQL Workbench)
-```
-
+└── SCRIPTS/
+    ├── 01_filtros_where.sql
+    ├── 02_operadores_logicos.sql
+    ├── 03_between_order_by.sql
+    ├── 04_operador_in.sql  
+    ├── 05_order_by_limit.sql
+    ├── 06_select_distinct.sql
+    ├── 07_like_e_regexp.sql
+    ├── 08_contagem_count.sql
+    ├── 09_funcoes_agregacao.sql
+    ├── 10_group_by_joins.sql
+    ├── 11_joins_on.sql
+    ├── 12_dml_insert.sql
+    ├── 13_dml_update_delete.sql
+    ├── 14_subquery_where.sql
+    ├── 15_create_view.sql
+    ├── 16_procedure_sem_parametro.sql
+    ├── 17_procedure_com_parametro.sql
+    └── 18_trigger.sql
+└── PRINTS/
 ---
 
-## 🔍 Problemas de Negócio e Competências Demonstradas
+## 🔍 Competências e Problemas de Negócio Resolvidos
 
-### 1. Segmentação e Ordenação de Catálogo (`01_filtros_e_operadores.sql`)
-* **Contexto:** Identificação de títulos específicos para campanhas promocionais e controle de estoque.
-* **Técnicas:** `WHERE`, operadores lógicos (`AND`, `OR`, `NOT`), `BETWEEN`, `IN`, `DISTINCT`, `ORDER BY` e `LIMIT`.
-* **Exemplos resolvidos:**
-  * Levantamento dos **Top 5 filmes mais longos** do acervo.
-  * Filtro de títulos com custo de reposição entre **R$ 20,00 e R$ 25,00**.
-  * Listagem exclusiva de cidades atendidas sem duplicidade.
+### 1. Filtros, Ordenação e Seleção de Dados
+* **Técnicas:** `SELECT`, `DISTINCT`, `WHERE`, `AND`, `OR`, `NOT`, `BETWEEN`, `IN`, `ORDER BY` e `LIMIT`.
+* **Aplicações práticas:**
+  * Busca de títulos específicos por identificador (`film_id`) e tempo de duração exato.
+  * Segmentação de catálogo por prazo de locação e faixa de custo de reposição.
+  * Ranking dos **Top 5 filmes mais longos** do acervo e listagem de cidades sem duplicidade.
 
-### 2. Busca por Padrões de Texto (`02_like_e_regexp.sql`)
-* **Contexto:** Localização de registros cadastrais e temas de filmes a partir de trechos de texto.
-* **Técnicas:** `LIKE` com curingas (`%`) e Expressões Regulares (`REGEXP` com âncoras `^` e `$`).
-* **Exemplos resolvidos:**
-  * Busca de clientes por prefixo ou sufixo de nome/sobrenome.
+### 2. Busca por Padrões de Texto
+* **Técnicas:** `LIKE` (com curingas `%`) e Expressões Regulares (`REGEXP` com âncoras `^` e `$`).
+* **Aplicações práticas:**
+  * Localização de clientes por prefixos e sufixos de nome/sobrenome.
   * Filtragem de filmes pela temática na descrição (`DRAMA`) ou padrão no título.
 
-### 3. Indicadores e Métricas de Negócio (`03_agregacoes_group_by.sql`)
-* **Contexto:** Geração de KPIs operacionais e financeiros para tomada de decisão.
+### 3. Métricas, Agregações e Agrupamentos
 * **Técnicas:** `COUNT`, `SUM`, `AVG`, `MIN` e `GROUP BY`.
-* **Exemplos resolvidos:**
-  * Cálculo de **receita total (`SUM`)**, **volume de transações (`COUNT`)** e **ticket médio (`AVG`)** na tabela de pagamentos.
-  * Distribuição da quantidade de filmes por categoria e cidades cadastradas por país.
+* **Aplicações práticas:**
+  * Cálculo de **receita total**, **volume de transações** e **ticket médio** na tabela de pagamentos.
+  * Identificação do filme de menor duração e da média geral de duração do catálogo.
+  * Contagem de filmes por categoria e distribuição de cidades cadastradas por país.
 
-### 4. Cruzamento de Tabelas Relacionais (`04_joins.sql`)
-* **Contexto:** Consolidação de informações distribuídas em múltiplas tabelas normalizadas.
-* **Técnicas:** `INNER JOIN` utilizando tanto a cláusula `ON` quanto `USING`.
-* **Exemplos resolvidos:**
-  * Relacionamento entre filmes, categorias e elenco (`film`, `film_category`, `category`, `film_actor`, `actor`).
+### 4. Relacionamentos entre Tabelas (`JOIN`)
+* **Técnicas:** `INNER JOIN` utilizando as cláusulas `ON` e `USING`.
+* **Aplicações práticas:**
+  * Cruzamento entre filmes, categorias e elenco (`film`, `film_category`, `category`, `film_actor`, `actor`).
 
-### 5. Manipulação e Integridade de Registros (`05_insert_update_delete.sql`)
-* **Contexto:** Manutenção segura de dados cadastrais em banco de dados.
-* **Técnicas:** Comandos DML (`INSERT INTO`, `UPDATE`, `DELETE`) com uso criterioso da cláusula `WHERE`.
+### 5. Manipulação de Dados (DML)
+* **Técnicas:** `INSERT INTO`, `UPDATE` e `DELETE` com uso seguro da cláusula `WHERE`.
+* **Aplicações práticas:**
+  * Inserção de novos usuários, atualização salarial pontual e exclusão controlada de registros.
 
-### 6. Análises Comparativas com Subconsultas (`06_subqueries.sql`)
-* **Contexto:** Comparação de registros individuais frente a métricas globais da base.
+### 6. Subconsultas (`Subqueries`)
 * **Técnicas:** Subquery escalar na cláusula `WHERE`.
-* **Exemplos resolvidos:**
-  * Identificação de filmes com prazo de aluguel (`rental_duration`) **acima da média geral** do catálogo.
+* **Aplicações práticas:**
+  * Levantamento de filmes com prazo de aluguel (`rental_duration`) **acima da média** de todo o catálogo.
 
-### 7. Automação e Reutilização de Consultas (`07_views_procedures_triggers.sql`)
-* **Contexto:** Padronização de relatórios recorrentes e garantia de auditoria automática nas tabelas.
-* **Técnicas:** `CREATE VIEW`, `CREATE PROCEDURE` (com e sem parâmetros dinâmicos usando `DELIMITER //`) e `CREATE TRIGGER`.
-* **Exemplos resolvidos:**
-  * **View (`film_and_category`):** Simplifica a consulta cruzada de filmes por gênero.
-  * **Stored Procedures:** Automação para listar clientes ativos (`select_all_active_users`) e filtrar filmes dinamicamente por categoria (`ger_movies_from_category`).
-  * **Trigger (`before_update_customer`):** Atualização automática da coluna `last_update` sempre que um cadastro de cliente é alterado.
+### 7. Views, Stored Procedures e Triggers
+* **Técnicas:** `CREATE VIEW`, `CREATE PROCEDURE` (com e sem parâmetros usando `DELIMITER //`) e `CREATE TRIGGER`.
+* **Aplicações práticas:**
+  * **View:** Criação de visão consolidada de filmes e categorias para consultas recorrentes.
+  * **Stored Procedures:** Rotinas automatizadas para listar clientes ativos e filtrar filmes dinamicamente por gênero.
+  * **Trigger:** Auditoria automática atualizando a coluna `last_update` sempre que um cadastro de cliente é modificado.
 
 ---
 
@@ -89,7 +92,8 @@ portfolio-sql-mysql/
 
 ---
 
-## 👤 Autor
+## 👤 Autora
 
-**[Sara dos Santos]**  
+**Sara dos Santos**  
+* [GitHub](https://github.com/Sara-dos-Santos)
 * [LinkedIn](https://linkedin.com/in/sarakaris)  
